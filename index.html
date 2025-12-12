@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Furnishing LLC | Premium Home Aesthetics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #6b5b4e;
+            --accent-color: #d4c4b7;
+            --bg-light: #f9f9f7;
+            --white: #ffffff;
+            --text-gray: #4a4a4a;
+            --border-radius: 4px;
+            --transition: all 0.3s ease;
+            --max-width: 1280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+            font-weight: 300;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s forwards 0.2s;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s forwards 0.4s;
+        }
+
+        .hero .btn {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-color: var(--white);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s forwards 0.6s;
+        }
+
+        .hero .btn:hover {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-section {
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .about-image img {
+            width: 100%;
+            transition: transform 0.8s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background-color: var(--white);
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .advantages-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .advantage-item h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .advantage-item p {
+            color: rgba(255,255,255, 0.7);
+        }
+
+        .process-section {
+            text-align: center;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #e0e0e0;
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 1;
+            background-color: var(--white);
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin: 0 auto 25px;
+        }
+
+        .step-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-cta {
+            background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 60px;
+        }
+
+        .footer-info h4 {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-container {
+            background-color: var(--white);
+            padding: 50px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--border-radius);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fafafa;
+        }
+
+        .success-modal {
+            text-align: center;
+            display: none;
+        }
+
+        .success-icon {
+            color: #4CAF50;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .process-steps::before {
+                width: 1px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-container {
+                padding: 30px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">World Furnishing LLC</div>
+                <div class="nav-links">
+                    <a href="#about">Our Essence</a>
+                    <a href="#services">Offerings</a>
+                    <a href="#process">Process</a>
+                    <a href="#contact" class="btn-link" onclick="openModal()">Inquire</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Redefining Modern<br>Interior Aesthetics</h1>
+                <p>Curated collections of premium furniture designed to elevate your living space into a sanctuary of comfort and style.</p>
+                <button class="btn" onclick="openModal()">Start Your Project</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="subtitle">Who We Are</span>
+                    <h2>More Than Just Furniture, <br>We Curate Lifestyles.</h2>
+                    <br>
+                    <p>At World Furnishing LLC, positioned in the heart of Newark, we believe that every home tells a story. Our mission is to provide the vocabulary for that narrative through exceptional furniture and design accents.</p>
+                    <p>Founded on principles of quality and modern elegance, we bridge the gap between functional necessity and artistic expression. We do not simply sell items; we partner with homeowners to realize their vision of a perfect habitat.</p>
+                    <p>Our team tirelessly sources materials from artisans who respect both tradition and innovation, ensuring that every piece in our showroom meets rigorous standards of durability and aesthetic appeal.</p>
+                    <p>Whether you are furnishing a compact urban apartment or a sprawling estate, our approach remains personal, focused, and deeply committed to your satisfaction.</p>
+                    <p>We understand the nuances of the Californian lifestyle, blending indoor luxury with the relaxed, open nature of our region.</p>
+                    <br>
+                    <a href="#process" class="btn-outline btn">Learn Our Approach</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=1200&auto=format&fit=crop" alt="Modern Interior Design">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <span class="subtitle">Our Expertise</span>
+                <h2>Comprehensive Design Solutions</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+                    </div>
+                    <h3>Curated Collections</h3>
+                    <p>We offer exclusive access to limited-edition furniture lines that are not available in standard retail outlets. Each piece is selected for its structural integrity and design provenance.</p>
+                    <p>Our inventory is constantly refreshed to reflect evolving global trends while maintaining timeless appeal.</p>
+                    <p>From mid-century modern to contemporary minimalism, we find the perfect match for your architectural constraints.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M2 12l5-5m-5 5l5 5"/></svg>
+                    </div>
+                    <h3>Space Planning</h3>
+                    <p>Our design consultants work directly with your floor plans to optimize flow and functionality without sacrificing style. We visualize the potential of your empty spaces.</p>
+                    <p>Using advanced spatial awareness techniques, we ensure that every sofa, table, and lamp is perfectly positioned.</p>
+                    <p>We eliminate the guesswork, ensuring that the dimensions and scale of your furniture harmonize with your room.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3>White-Glove Delivery</h3>
+                    <p>We handle the logistics of transportation and installation with extreme care, ensuring your items arrive in pristine condition. Our team manages the heavy lifting.</p>
+                    <p>Packaging materials are removed and recycled, leaving you with nothing but your beautiful new furniture.</p>
+                    <p>We coordinate delivery windows that respect your busy schedule, providing a seamless end-to-end experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages / Why Choose Us -->
+    <section class="section-padding advantages-section">
+        <div class="container">
+            <span class="subtitle" style="color: rgba(255,255,255,0.6);">The World Furnishing Standard</span>
+            <h2 style="color: white; margin-bottom: 60px;">Why Discerning Clients Choose Us</h2>
+            
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <h3>Sustainable Sourcing</h3>
+                    <p>We are committed to environmental stewardship. We prioritize manufacturers who utilize reclaimed wood, eco-friendly textiles, and responsible production methods, ensuring your home is healthy for both you and the planet.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Artisan Craftsmanship</h3>
+                    <p>We reject the disposable culture of fast furniture. Every item in our catalog is constructed to last, featuring solid joinery, durable fabrics, and finishes that age gracefully over time.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Transparent Pricing</h3>
+                    <p>Luxury shouldn't require obscurity. We provide clear, competitive pricing without hidden fees. Our value proposition is built on honesty and the tangible quality of the goods we deliver to your doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section-padding">
+        <div class="container">
+            <span class="subtitle">How It Works</span>
+            <h2>A Seamless Journey to Comfort</h2>
+
+            <div class="process-steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We begin with a conversation. Whether online or in-person, we discuss your stylistic preferences, functional needs, and the architectural parameters of your space.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Curation</h3>
+                    <p>Our team selects pieces that align with your vision. We present a cohesive mood board and item list, refining choices until the collection feels perfectly yours.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Transformation</h3>
+                    <p>Once selected, we manage the procurement and delivery. We place the items in your home, completing the transformation of your living environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="contact-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Elevate Your Space?</h2>
+                <p style="margin-bottom: 30px; color: #4a4a4a;">Connect with World Furnishing LLC today. Let us help you find the perfect pieces that define your home.</p>
+                <button class="btn" onclick="openModal()">Contact Our Team</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4>World Furnishing LLC</h4>
+                    <p>Premium Furniture Retailer</p>
+                    <br>
+                    <p>5800 Newpark Plz</p>
+                    <p>94560 Newark, CA</p>
+                    <p>United States</p>
+                </div>
+                <div class="footer-info" style="text-align: right;">
+                    <h4>Get in Touch</h4>
+                    <p>For general inquiries and orders:</p>
+                    <p><a href="mailto:main@worldfurnishing.info" style="color: white; border-bottom: 1px solid rgba(255,255,255,0.3);">main@worldfurnishing.info</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 World Furnishing LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            
+            <div id="formContent">
+                <h3 style="margin-bottom: 20px;">Send a Message</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 30px;">Fill out the form below and our design team will get back to you via email shortly.</p>
+                
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest">
+                            <option value="living">Living Room Furniture</option>
+                            <option value="bedroom">Bedroom Sets</option>
+                            <option value="dining">Dining & Kitchen</option>
+                            <option value="office">Home Office</option>
+                            <option value="design">Full Design Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" required placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successContent" class="success-modal">
+                <div class="success-icon">&#10003;</div>
+                <h3>Message Sent</h3>
+                <p>Thank you for contacting World Furnishing LLC. We have received your inquiry and will respond to the provided email address shortly.</p>
+                <button class="btn-outline" onclick="closeModal()" style="margin-top: 20px; padding: 10px 20px;">Close</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('contactModal');
+        const modalContainer = document.querySelector('.modal-container');
+        const formContent = document.getElementById('formContent');
+        const successContent = document.getElementById('successContent');
+        const form = document.getElementById('contactForm');
+
+        function openModal() {
+            modal.style.display = 'flex';
+            // Slight delay to allow display:flex to apply before adding opacity for transition
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modalContainer.style.transform = 'translateY(0)';
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.style.opacity = '0';
+            modalContainer.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                // Reset form state for next open
+                setTimeout(() => {
+                    formContent.style.display = 'block';
+                    successContent.style.display = 'none';
+                    form.reset();
+                }, 100);
+            }, 300);
+        }
+
+        // Close on outside click
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Simulation of API call
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "Sending...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Hide form, show success
+                formContent.style.display = 'none';
+                successContent.style.display = 'block';
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
